@@ -86,6 +86,14 @@ for (const path of PATHS) {
     }
     const text = container.textContent || ''
     if (text.trim().length < 40) failures.push({ path, reason: 'empty render (' + text.length + ' chars)' })
+    // Chrome must appear exactly once per page: duplicated header/footer/main
+    // means a page is wrapped twice (route layout + page layout).
+    const headers = container.querySelectorAll('header.m-header').length
+    const footers = container.querySelectorAll('footer').length
+    const mains = container.querySelectorAll('main').length
+    if (headers > 1 || footers > 1 || mains > 1) {
+      failures.push({ path, reason: `duplicated chrome: headers=${headers} footers=${footers} mains=${mains}` })
+    }
     else rendered++
   } catch (err) {
     failures.push({ path, reason: String(err).slice(0, 200) })

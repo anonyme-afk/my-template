@@ -10,7 +10,6 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
-import { MarketingLayout } from '@/components/layout/MarketingLayout'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -174,7 +173,7 @@ export default function Models() {
   )
 
   return (
-    <MarketingLayout>
+    <>
       <header className="border-b py-9 sm:py-12">
         <div className="container-page flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -388,6 +387,6 @@ export default function Models() {
           )}
         </div>
       </div>
-    </MarketingLayout>
+    </>
   )
 }

@@ -18,7 +18,6 @@ import {
   Video,
   Zap,
 } from 'lucide-react'
-import { MarketingLayout } from '@/components/layout/MarketingLayout'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -57,7 +56,7 @@ export default function ModelDetail() {
 
   if (!model) {
     return (
-      <MarketingLayout>
+      <>
         <div className="container-page py-24">
           <div className="flex flex-col items-center gap-3 text-center">
             <Layers className="text-muted-foreground/60 size-7" aria-hidden />
@@ -68,7 +67,7 @@ export default function ModelDetail() {
             </Button>
           </div>
         </div>
-      </MarketingLayout>
+      </>
     )
   }
 
@@ -84,7 +83,7 @@ export default function ModelDetail() {
   }
 
   return (
-    <MarketingLayout>
+    <>
       <div className="container-page pt-4">
         <Link to="/models" className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs transition-colors">
           <ArrowLeft className="size-3.5" aria-hidden /> All models
@@ -374,6 +373,6 @@ export default function ModelDetail() {
           </Card>
         </aside>
       </div>
-    </MarketingLayout>
+    </>
   )
 }

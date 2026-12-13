@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertTriangle, ArrowRight, Info, Search, Terminal } from 'lucide-react'
-import { MarketingLayout } from '@/components/layout/MarketingLayout'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -49,7 +48,7 @@ export default function Docs() {
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
   return (
-    <MarketingLayout>
+    <>
       <header className="border-b py-9 sm:py-12">
         <div className="container-page flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -131,7 +130,7 @@ export default function Docs() {
         </div>
 
         {/* Body */}
-        <main className="flex min-w-0 flex-col gap-8">
+        <div className="flex min-w-0 flex-col gap-8">
           <section id="introduction" className="flex scroll-mt-24 flex-col gap-3">
             <span className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium tracking-[0.08em] uppercase">
               <span className="bg-border h-px w-3.5" aria-hidden /> Get started
@@ -280,7 +279,7 @@ export default function Docs() {
               </Link>
             </Button>
           </div>
-        </main>
+        </div>
 
         {/* On this page */}
         <aside className="sticky top-20 hidden flex-col gap-2 text-xs xl:flex" aria-label="On this page">
@@ -303,6 +302,6 @@ export default function Docs() {
           ))}
         </aside>
       </div>
-    </MarketingLayout>
+    </>
   )
 }

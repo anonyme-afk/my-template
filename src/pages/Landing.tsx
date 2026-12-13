@@ -25,7 +25,6 @@ import {
   Workflow,
   Zap,
 } from 'lucide-react'
-import { MarketingLayout } from '@/components/layout/MarketingLayout'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -158,7 +157,7 @@ export default function Landing() {
   const featured = models.filter((m) => m.featured)
 
   return (
-    <MarketingLayout>
+    <>
       {/* Hero */}
       <section className="relative overflow-hidden border-b pb-14 pt-14 sm:pt-20">
         <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
@@ -479,6 +478,6 @@ export default function Landing() {
           ))}
         </div>
       </section>
-    </MarketingLayout>
+    </>
   )
 }

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, HelpCircle } from 'lucide-react'
-import { MarketingLayout } from '@/components/layout/MarketingLayout'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -70,7 +69,7 @@ export default function Pricing() {
   }
 
   return (
-    <MarketingLayout>
+    <>
       <header className="border-b py-9 sm:py-12">
         <div className="container-page">
           <h1 className="text-3xl font-semibold tracking-tighter sm:text-4xl">Pricing</h1>
@@ -214,6 +213,6 @@ export default function Pricing() {
           </div>
         )}
       </div>
-    </MarketingLayout>
+    </>
   )
 }
