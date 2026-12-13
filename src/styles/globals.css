@@ -1,0 +1,276 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   Vela · shadcn/ui theme
+   Neutral-first: chrome is neutral, color only marks action or meaning.
+   Light and dark resolve from the same semantic roles.
+   ========================================================================== */
+
+:root {
+  --radius: 0.625rem;
+
+  --background: #fafafa;
+  --foreground: #0a0a0b;
+  --card: #ffffff;
+  --card-foreground: #0a0a0b;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0b;
+  --primary: #0a0a0b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f3;
+  --secondary-foreground: #0a0a0b;
+  --muted: #f4f4f3;
+  --muted-foreground: #6b6b72;
+  --accent: #f4f4f3;
+  --accent-foreground: #0a0a0b;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #e8e8e6;
+  --input: #d9d9d6;
+  --ring: #ea5e5d;
+
+  /* Vela product semantics */
+  --brand: #ea5e5d;
+  --brand-foreground: #ffffff;
+  --brand-soft: #fdeeed;
+  --brand-ink: #b03635;
+  --violet: #c084fc;
+  --success: #1a7f5a;
+  --success-soft: #e7f4ef;
+  --warning: #a35b06;
+  --warning-soft: #fdf3e3;
+  --info: #1849a9;
+  --info-soft: #eaf1fd;
+  --chart-1: #ea5e5d;
+  --chart-2: #8b5cf6;
+  --chart-3: #c98a3c;
+  --chart-4: #3f8fa8;
+  --chart-5: #71717a;
+  --sidebar: #f4f4f3;
+  --sidebar-foreground: #0a0a0b;
+  --sidebar-primary: #0a0a0b;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #eaeae8;
+  --sidebar-accent-foreground: #0a0a0b;
+  --sidebar-border: #e8e8e6;
+  --sidebar-ring: #ea5e5d;
+}
+
+.dark {
+  --background: #0a0a0b;
+  --foreground: #f4f4f2;
+  --card: #121213;
+  --card-foreground: #f4f4f2;
+  --popover: #161617;
+  --popover-foreground: #f4f4f2;
+  --primary: #f4f4f2;
+  --primary-foreground: #0a0a0b;
+  --secondary: #1c1c1e;
+  --secondary-foreground: #f4f4f2;
+  --muted: #1a1a1c;
+  --muted-foreground: #8d8d92;
+  --accent: #1e1e20;
+  --accent-foreground: #f4f4f2;
+  --destructive: #f2705f;
+  --destructive-foreground: #0a0a0b;
+  --border: #262628;
+  --input: #35353a;
+  --ring: #f07a79;
+
+  --brand: #f07a79;
+  --brand-foreground: #0a0a0b;
+  --brand-soft: #2a1414;
+  --brand-ink: #f6a3a2;
+  --violet: #c99cf5;
+  --success: #4fcfa0;
+  --success-soft: #10241d;
+  --warning: #e2a44b;
+  --warning-soft: #271d0f;
+  --info: #7ea6f0;
+  --info-soft: #111c2e;
+  --chart-1: #f07a79;
+  --chart-2: #a78bfa;
+  --chart-3: #dda15e;
+  --chart-4: #6fb3c9;
+  --chart-5: #86868b;
+  --sidebar: #0e0e0f;
+  --sidebar-foreground: #f4f4f2;
+  --sidebar-primary: #f4f4f2;
+  --sidebar-primary-foreground: #0a0a0b;
+  --sidebar-accent: #1a1a1c;
+  --sidebar-accent-foreground: #f4f4f2;
+  --sidebar-border: #262628;
+  --sidebar-ring: #f07a79;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-violet: var(--violet);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv05' 1, 'ss03' 1;
+    letter-spacing: -0.011em;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+    font-weight: 600;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Tabular numbers for every metric, price and table cell. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .container-page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  .container-wide {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  /* Subtle dotted grid used behind hero sections. */
+  .bg-dotted {
+    background-image: radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 25%, transparent 78%);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 25%, transparent 78%);
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Thin, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--foreground) 18%, transparent);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
